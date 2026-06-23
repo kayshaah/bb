@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Purvaja</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- YouTube Player Container (Hidden but not display:none to prevent playback issues) -->
+    <div id="youtube-player" style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></div>
+
+    <!-- Gift Wrap Overlay -->
+    <div id="gift-overlay">
+        <div class="gift-panel left" id="left-panel"></div>
+        <div class="gift-panel right" id="right-panel"></div>
+        <div class="cut-line" id="cut-line"></div>
+        <div class="scissors-container" id="scissors">
+            <i data-lucide="scissors" color="#ffffff" size="48"></i>
+        </div>
+        <button id="unwrap-btn" class="unwrap-btn pulse">Tap to Unwrap</button>
+    </div>
+
+    <!-- Transition Hearts Container -->
+    <div id="transition-hearts"></div>
+
+    <div id="app-container">
+
+        <!-- Music Toggle Button -->
+        <button id="music-toggle" class="music-toggle" aria-label="Toggle Music" style="opacity: 0; pointer-events: none;">
+            <i data-lucide="music" id="music-icon"></i>
+        </button>
+
+        <!-- SCENE 1: Hero Section (Now Romantic Night) -->
+        <section class="scene night-scene" id="scene-0">
+            <div class="stars"></div>
+            <div class="glowing-moon"></div>
+            
+            <div class="characters-container">
+                <img src="me.png" alt="Me" class="character char-me">
+                <img src="gf.png" alt="Purvaja" class="character char-gf">
+            </div>
+
+            <div class="hero-content overlay-text">
+                <h2 class="subtitle fade-in" style="color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5);">To the most amazing person...</h2>
+                <h1 class="title slide-up romantic-text">Happy Birthday, Purvaja</h1>
+                <p class="description fade-in delay" style="color: white; text-shadow: 0 0 5px rgba(0,0,0,0.8);">I made this little something just for you, to celebrate how much you mean to me.</p>
+            </div>
+
+            <div class="bottom-prompt">
+                <div class="continue-prompt pulse" id="hero-prompt">
+                    <span style="color: white; text-shadow: 0 0 5px rgba(0,0,0,0.8);">Click anywhere to continue</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 1: Video Sequence -->
+        <section class="scene" id="scene-1">
+            <div class="video-container">
+                <!-- Videos will be crossfaded via JS -->
+                <video id="sequence-video-1" class="fullscreen-video active" src="Scene1.mp4" muted playsinline></video>
+                <video id="sequence-video-2" class="fullscreen-video" src="Scene2.mp4" muted playsinline></video>
+                <video id="sequence-video-3" class="fullscreen-video" src="Scene3.mp4" muted playsinline></video>
+                <video id="sequence-video-4" class="fullscreen-video" src="Scene4.mp4" muted playsinline></video>
+                <video id="sequence-video-5" class="fullscreen-video" src="scene5.mp4" muted playsinline></video>
+                <video id="sequence-video-6" class="fullscreen-video" src="scene6.mp4" muted playsinline></video>
+                <video id="sequence-video-7" class="fullscreen-video" src="scene7.mp4" muted playsinline></video>
+            </div>
+        </section>
+
+        <!-- SCENE 2: Photo Album -->
+        <section class="scene" id="scene-2">
+            <div class="scene-content flex-center" style="width: 100%; max-width: 1200px;">
+                <h2 class="section-title" id="album-intro-text" style="transition: opacity 1s ease-in-out;">Our Beautiful Memories...</h2>
+                <div class="album-container" id="album-container">
+                    <!-- Photos injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 3: Closing Scene -->
+        <section class="scene" id="scene-3">
+            <div class="scene-content flex-center">
+                <h2 class="closing-title">I love you more than words can say.</h2>
+                <p>Happy Birthday, Purvaja! Here's to many more beautiful memories together.</p>
+                <div class="footer-heart"><i data-lucide="heart" fill="#ff4d6d" color="#ff4d6d" size="48"></i></div>
+            </div>
+            
+            <div class="bottom-prompt">
+                <div class="continue-prompt pulse" id="closing-prompt" style="opacity: 0; animation: fadeIn 2s ease forwards 2s;">
+                    <span style="color: white; text-shadow: 0 0 5px rgba(0,0,0,0.8);">Click to replay</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>
